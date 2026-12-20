@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Attendify | Student Attendance</title>
+<style>
+:root{--bg:#f5f7fc;--surface:#fff;--ink:#172033;--muted:#718096;--line:#e8edf5;--blue:#4263eb;--blue2:#6c83ff;--green:#16a36a;--red:#e05260;--amber:#d58a18;--shadow:0 12px 35px rgba(35,53,95,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.sidebar{background:#172554;color:#dbe5ff;padding:26px 17px;display:flex;flex-direction:column;gap:30px}
+.brand{display:flex;align-items:center;gap:11px;padding:0 10px;color:#fff;font-size:20px;font-weight:800;letter-spacing:.2px}
+.brand-mark{width:37px;height:37px;border-radius:12px;background:linear-gradient(135deg,#7c9cff,#4263eb);display:grid;place-items:center;font-size:19px;box-shadow:0 5px 14px #0003}
+.nav-label{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:#91a5d6;padding:0 12px;margin-bottom:8px;font-weight:800}
+.nav{display:flex;flex-direction:column;gap:6px}.nav button{color:#cbd7f7;background:transparent;text-align:left;padding:12px;border-radius:10px;font-weight:600;font-size:13px;display:flex;gap:12px;align-items:center}
+.nav button.active,.nav button:hover{background:#ffffff19;color:white}.nav .ico{width:18px;text-align:center;font-size:16px}
+.side-note{margin-top:auto;border:1px solid #ffffff24;background:#ffffff0d;border-radius:14px;padding:14px;font-size:12px;line-height:1.6;color:#bdcafa}
+.side-note strong{display:block;color:white;font-size:13px;margin-bottom:4px}
+.main{min-width:0;padding:27px clamp(18px,3vw,42px) 35px;max-width:1500px;width:100%;margin:auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:27px}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--blue);font-weight:800}
+h1{font-size:27px;margin:5px 0 4px;letter-spacing:-.7px}.sub{font-size:13px;color:var(--muted)}
+.top-actions{display:flex;gap:9px;align-items:center}
+.icon-btn{width:39px;height:39px;border:1px solid var(--line);background:var(--surface);border-radius:12px;color:var(--ink);font-size:16px}
+.date-pill{border:1px solid var(--line);background:var(--surface);padding:9px 11px;border-radius:11px;font-size:12px;color:var(--muted)}
+.grid-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:17px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;font-weight:650}
+.stat-icon{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:16px}
+.stat strong{font-size:29px;display:block;margin:12px 0 3px;letter-spacing:-1px}.stat small{color:var(--muted);font-size:11px}
+.blue{background:#edf1ff;color:#4263eb}.green{background:#e7f8f0;color:#15965f}.red{background:#fff0f1;color:#d94d5c}.orange{background:#fff5e5;color:#c17b12}
+.content-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(250px,.85fr);gap:17px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:var(--shadow);margin-bottom:17px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.panel h2{font-size:16px;margin:0;letter-spacing:-.2px}.muted{color:var(--muted);font-size:12px}
+.btn{border-radius:10px;padding:10px 14px;font-size:12px;font-weight:750;background:var(--blue);color:white;box-shadow:0 5px 12px #4263eb25}
+.btn:hover{background:#3454d8}.btn.light{background:#edf1ff;color:#3554d6;box-shadow:none}.btn.ghost{background:#f1f4f9;color:#526078;box-shadow:none}.btn.redbtn{background:#fff0f1;color:#c73f50;box-shadow:none}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:13px}
+.field{border:1px solid var(--line);background:#fbfcff;border-radius:10px;padding:10px 11px;font-size:12px;color:var(--ink);outline:none}
+.field:focus{border-color:#91a5ff;box-shadow:0 0 0 3px #4263eb14}.search{flex:1;min-width:145px}
+table{width:100%;border-collapse:collapse}th{text-align:left;color:#8792a6;font-size:10px;text-transform:uppercase;letter-spacing:.8px;padding:11px 9px;border-bottom:1px solid var(--line)}
+td{padding:12px 9px;border-bottom:1px solid #eff2f7;font-size:12px}tbody tr:last-child td{border-bottom:0}
+.student{display:flex;align-items:center;gap:9px}.avatar{width:32px;height:32px;border-radius:11px;display:grid;place-items:center;font-weight:800;color:#3856c7;background:#e9eeff;font-size:11px;flex:none}
+.student b{display:block;font-size:12px}.student small{color:var(--muted);font-size:10px}
+.pill{display:inline-flex;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:800}.p-present{background:#e7f8f0;color:#128453}.p-absent{background:#fff0f1;color:#c83d50}.p-none{background:#f0f3f8;color:#718096}
+.actions{display:flex;gap:5px}.mini{font-size:10px;padding:6px 8px;border-radius:7px;font-weight:750}.mini.p{background:#e7f8f0;color:#128453}.mini.a{background:#fff0f1;color:#c83d50}.mini.x{background:#f0f3f8;color:#59677d}
+.empty{text-align:center;padding:30px 10px;color:var(--muted);font-size:12px}
+.attendance-visual{display:flex;align-items:center;gap:18px;padding:8px 0 15px}
+.ring{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;flex:none;background:conic-gradient(var(--blue) 0deg,#e9eef8 0deg);position:relative}
+.ring:after{content:"";position:absolute;width:82px;height:82px;background:var(--surface);border-radius:50%}
+.ring-text{z-index:1;text-align:center}.ring-text strong{display:block;font-size:21px}.ring-text small{font-size:9px;color:var(--muted)}
+.legend{display:grid;gap:10px;flex:1}.legend-row{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--muted)}.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:7px}.legend b{color:var(--ink)}
+.progress-wrap{margin-top:8px}.progress-label{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:7px}.progress{height:7px;background:#edf1f7;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#4263eb,#7b91ff);border-radius:20px}
+.quick-form{display:grid;gap:10px}.quick-form input{width:100%}.quick-form .btn{width:100%;padding:11px}
+.tip{background:#f0f4ff;border:1px solid #e1e8ff;color:#4d619e;border-radius:12px;padding:13px;font-size:11px;line-height:1.6;margin-top:14px}
+.toast{position:fixed;right:22px;bottom:22px;background:#172554;color:white;padding:12px 16px;border-radius:11px;box-shadow:0 8px 30px #0003;font-size:12px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
+.modal-back{display:none;position:fixed;inset:0;background:#0f172a77;align-items:center;justify-content:center;padding:18px;z-index:5}.modal-back.show{display:flex}.modal{background:var(--surface);padding:22px;border-radius:16px;width:min(390px,100%);box-shadow:0 20px 60px #0003}.modal h3{margin:0 0 15px}.modal input{width:100%;margin-bottom:10px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+footer{text-align:center;color:#9aa4b5;font-size:10px;padding:7px}
+body.dark{--bg:#101827;--surface:#172337;--ink:#edf2ff;--muted:#9aa9c0;--line:#29384f;--shadow:0 12px 35px #0002}body.dark .field{background:#111d30;color:var(--ink);border-color:var(--line)}body.dark th{color:#9aa9c0}body.dark td{border-color:#26354a}body.dark .tip{background:#1c2d50;border-color:#2a416c;color:#c4d2ff}body.dark .btn.ghost{background:#26354a;color:#d7e1f4}body.dark .btn.light{background:#26345b;color:#c8d4ff}body.dark .ring:after{background:var(--surface)}
+@media(max-width:950px){.app{grid-template-columns:76px 1fr}.sidebar{padding:22px 10px}.brand{justify-content:center;padding:0}.brand-name,.nav-label,.nav-text,.side-note{display:none}.nav button{justify-content:center;padding:13px}.content-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.app{display:block}.sidebar{display:none}.main{padding:20px 13px}.grid-stats{grid-template-columns:repeat(2,1fr);gap:9px}.stat{padding:13px}.stat strong{font-size:24px}.topbar{align-items:flex-start}.top-actions{flex-wrap:wrap;justify-content:flex-end}.date-pill{display:none}.panel{padding:14px}.tablewrap{overflow-x:auto}table{min-width:570px}h1{font-size:23px}}
+</style></head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">✓</div><span class="brand-name">Attendify</span></div>
+  <div><div class="nav-label">Workspace</div><nav class="nav">
+    <button class="active" type="button"><span class="ico">▦</span><span class="nav-text">Dashboard</span></button>
+    <button type="button" id="navStudents"><span class="ico">♙</span><span class="nav-text">Students</span></button>
+    <button type="button" id="navReports"><span class="ico">▤</span><span class="nav-text">Reports & Export</span></button>
+  </nav></div>
+  <div class="side-note"><strong>Mini Project · CSE</strong>Smart and simple student attendance tracking using HTML, CSS and JavaScript.</div>
+</aside>
+<main class="main">
+  <div class="topbar"><div><div class="eyebrow">Overview / Dashboard</div><h1>Attendance Dashboard</h1><div class="sub">Track your classroom attendance at a glance.</div></div>
+    <div class="top-actions"><span class="date-pill" id="todayLabel"></span><button class="icon-btn" id="themeBtn" title="Toggle dark mode">☾</button></div>
+  </div>
+  <div class="grid-stats">
+    <div class="stat"><div class="stat-top">Total Students <span class="stat-icon blue">♙</span></div><strong id="total">0</strong><small>Registered students</small></div>
+    <div class="stat"><div class="stat-top">Present Today <span class="stat-icon green">✓</span></div><strong id="present">0</strong><small>Marked present</small></div>
+    <div class="stat"><div class="stat-top">Absent Today <span class="stat-icon red">✕</span></div><strong id="absent">0</strong><small>Marked absent</small></div>
+    <div class="stat"><div class="stat-top">Not Marked <span class="stat-icon orange">◷</span></div><strong id="unmarked">0</strong><small>Pending attendance</small></div>
+  </div>
+  <div class="content-grid">
+    <section>
+      <div class="panel" id="registerPanel">
+        <div class="panel-head"><div><h2>Class Attendance</h2><div class="muted">Manage student attendance for a selected date</div></div><button class="btn" id="addOpen">＋ Add Student</button></div>
+        <div class="toolbar"><input class="field" type="date" id="date"><input class="field search" id="search" placeholder="⌕  Search name or roll number"><select class="field" id="filter"><option value="All">All Status</option><option>Present</option><option>Absent</option><option>Not Marked</option></select></div>
+        <div class="tablewrap"><table><thead><tr><th>Student</th><th>Roll No.</th><th>Status</th><th>Mark Attendance</th></tr></thead><tbody id="rows"></tbody></table><div class="empty" id="empty">No students yet. Add a student or load demo data.</div></div>
+      </div>
+    </section>
+    <aside>
+      <div class="panel"><div class="panel-head"><div><h2>Attendance Overview</h2><div class="muted">For selected date</div></div><span class="stat-icon blue">◉</span></div>
+        <div class="attendance-visual"><div class="ring" id="ring"><div class="ring-text"><strong id="rate">0%</strong><small>Present rate</small></div></div>
+          <div class="legend"><div class="legend-row"><span><i class="dot" style="background:#4263eb"></i>Present</span><b id="legP">0</b></div><div class="legend-row"><span><i class="dot" style="background:#e05260"></i>Absent</span><b id="legA">0</b></div><div class="legend-row"><span><i class="dot" style="background:#cbd5e1"></i>Not marked</span><b id="legN">0</b></div></div>
+        </div><div class="progress-wrap"><div class="progress-label"><span>Attendance completion</span><b id="completion">0%</b></div><div class="progress"><span id="progressBar"></span></div></div>
+      </div>
+      <div class="panel"><div class="panel-head"><div><h2>Quick Add</h2><div class="muted">Register a new student</div></div><span class="stat-icon green">＋</span></div>
+        <form class="quick-form" id="quickForm"><input class="field" id="quickName" placeholder="Student full name" required maxlength="60"><input class="field" id="quickRoll" placeholder="Roll number" required maxlength="25"><button class="btn" type="submit">Add to class</button></form>
+        <div class="tip">💡 Tip: Select a date, then use Present or Absent in the table. Your records are saved automatically in this browser.</div>
+      </div>
+      <div class="panel"><div class="panel-head"><div><h2>Project Tools</h2><div class="muted">Demo and report options</div></div></div><div style="display:grid;gap:8px"><button class="btn light" id="demoBtn">✦ Load Demo Students</button><button class="btn ghost" id="exportBtn">↓ Export Attendance CSV</button><button class="btn ghost" id="clearBtn">Reset All Data</button></div></div>
+    </aside>
+  </div>
+  <footer>Attendify · Student Attendance Management System · Built with HTML, CSS & JavaScript</footer>
+</main></div>
+<div class="toast" id="toast"></div>
+<div class="modal-back" id="modal"><div class="modal"><h3>Add New Student</h3><form id="modalForm"><input class="field" id="modalName" placeholder="Student full name" required maxlength="60"><input class="field" id="modalRoll" placeholder="Roll number" required maxlength="25"><div class="modal-actions"><button type="button" class="btn ghost" id="cancelModal">Cancel</button><button class="btn" type="submit">Save Student</button></div></form></div></div>
+<script>
+const KEY="attendify_mini_project_v2", $=id=>document.getElementById(id);
+let students=JSON.parse(localStorage.getItem(KEY)||"[]");
+const now=new Date(), iso=[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");
+$("date").value=iso;$("todayLabel").textContent=now.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+function currentStatus(s){return s.records?.[$("date").value]||"Not Marked"}
+function notify(msg){$("toast").textContent=msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2100)}
+function persist(msg){localStorage.setItem(KEY,JSON.stringify(students));render();if(msg)notify(msg)}
+function addStudent(name,roll){name=name.trim();roll=roll.trim();if(!name||!roll)return false;if(students.some(s=>s.roll.toLowerCase()===roll.toLowerCase())){notify("This roll number already exists.");return false}students.push({id:Date.now().toString()+Math.random().toString(16).slice(2),name,roll,records:{}});persist("Student added successfully.");return true}
+function mark(id,status){let s=students.find(x=>x.id===id);if(!s.records)s.records={};s.records[$("date").value]=status;persist("Attendance marked: "+status)}
+function removeStudent(id){if(confirm("Delete this student and all their attendance records?")){students=students.filter(s=>s.id!==id);persist("Student deleted.")}}
+function initials(name){return name.split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase()}
+function render(){
+ let p=0,a=0,n=0;students.forEach(s=>{let st=currentStatus(s);if(st==="Present")p++;else if(st==="Absent")a++;else n++});
+ $("total").textContent=students.length;$("present").textContent=p;$("absent").textContent=a;$("unmarked").textContent=n;
+ $("legP").textContent=p;$("legA").textContent=a;$("legN").textContent=n;
+ let rate=students.length?Math.round(p/students.length*100):0,completion=students.length?Math.round((p+a)/students.length*100):0;
+ $("rate").textContent=rate+"%";$("completion").textContent=completion+"%";$("progressBar").style.width=completion+"%";$("ring").style.background=`conic-gradient(#4263eb ${rate*3.6}deg,#e9eef8 0deg)`;
+ const q=$("search").value.toLowerCase().trim(),f=$("filter").value;
+ const list=students.filter(s=>(s.name.toLowerCase().includes(q)||s.roll.toLowerCase().includes(q))&&(f==="All"||currentStatus(s)===f));
+ $("rows").innerHTML="";$("empty").style.display=list.length?"none":"block";
+ list.forEach(s=>{let st=currentStatus(s),tr=document.createElement("tr");
+ let td1=document.createElement("td"),person=document.createElement("div");person.className="student";let av=document.createElement("div");av.className="avatar";av.textContent=initials(s.name);let details=document.createElement("div"),b=document.createElement("b"),sm=document.createElement("small");b.textContent=s.name;sm.textContent="Student";details.append(b,sm);person.append(av,details);td1.append(person);
+ let td2=document.createElement("td");td2.textContent=s.roll;
+ let td3=document.createElement("td"),pill=document.createElement("span");pill.className="pill "+(st==="Present"?"p-present":st==="Absent"?"p-absent":"p-none");pill.textContent=st;td3.append(pill);
+ let td4=document.createElement("td"),acts=document.createElement("div");acts.className="actions";let bp=document.createElement("button");bp.className="mini p";bp.textContent="✓ Present";bp.onclick=()=>mark(s.id,"Present");let ba=document.createElement("button");ba.className="mini a";ba.textContent="✕ Absent";ba.onclick=()=>mark(s.id,"Absent");let bx=document.createElement("button");bx.className="mini x";bx.textContent="Delete";bx.onclick=()=>removeStudent(s.id);acts.append(bp,ba,bx);td4.append(acts);tr.append(td1,td2,td3,td4);$("rows").append(tr)});
+}
+$("quickForm").addEventListener("submit",e=>{e.preventDefault();if(addStudent($("quickName").value,$("quickRoll").value))$("quickForm").reset()});
+$("addOpen").onclick=()=>{$("modal").classList.add("show");$("modalName").focus()};
+$("cancelModal").onclick=()=>$("modal").classList.remove("show");
+$("modal").addEventListener("click",e=>{if(e.target===$("modal"))$("modal").classList.remove("show")});
+$("modalForm").addEventListener("submit",e=>{e.preventDefault();if(addStudent($("modalName").value,$("modalRoll").value)){$("modalForm").reset();$("modal").classList.remove("show")}});
+$("date").onchange=render;$("search").oninput=render;$("filter").onchange=render;
+$("demoBtn").onclick=()=>{if(students.length&&!confirm("Add demo students to your current list?"))return;let demo=[["Aarav Sharma","CSE001"],["Priya Verma","CSE002"],["Rahul Kumar","CSE003"],["Ananya Singh","CSE004"],["Mohit Gupta","CSE005"]];demo.forEach(([name,roll],i)=>{if(!students.some(s=>s.roll===roll)){let records={};if(i<3)records[$("date").value]=i===2?"Absent":"Present";students.push({id:"demo"+roll,name,roll,records})}});persist("Demo students loaded.")};
+$("exportBtn").onclick=()=>{if(!students.length){notify("Add students before exporting.");return}let data=[["Date","Roll Number","Student Name","Attendance"],...students.map(s=>[$("date").value,s.roll,s.name,currentStatus(s)])];let csv=data.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");let blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),link=document.createElement("a");link.href=url;link.download="Attendify_Attendance_"+$("date").value+".csv";link.click();URL.revokeObjectURL(url);notify("Attendance report exported.")};
+$("clearBtn").onclick=()=>{if(confirm("This will permanently clear all students and attendance from this browser. Continue?")){students=[];persist("All project data cleared.")}};
+$("themeBtn").onclick=()=>{document.body.classList.toggle("dark");$("themeBtn").textContent=document.body.classList.contains("dark")?"☀":"☾"};
+$("navStudents").onclick=()=>$("registerPanel").scrollIntoView({behavior:"smooth"});
+$("navReports").onclick=()=>$("exportBtn").click();
+render();
+</script></body></html>
